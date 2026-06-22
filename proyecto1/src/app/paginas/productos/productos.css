@@ -1,0 +1,45 @@
+.tarjetas {
+    display: flex;
+justify-content: space-around;
+}
+
+/* Botón favorito */
+.btn-favorito {
+    background: transparent;
+    color: #e63946;
+    border: 2px solid #e63946;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.55rem;
+    transition: background-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
+.btn-favorito:hover {
+    background: #e63946;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+/* Botón comprar */
+.btn-comprar {
+    background: #2a9d8f;
+    color: #fff;
+    border: none;
+    padding: 0.28rem 0.55rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 400;
+    font-size: 0.9rem;
+    transition: filter 120ms ease, transform 120ms ease;
+}
+.btn-comprar:hover {
+    filter: brightness(0.95);
+    transform: translateY(-1px);
+}
+
+/* Ajustes responsivos: botones alineados en móviles */
+@media (max-width: 480px) {
+    .d-flex.gap-2 { flex-direction: column; }
+    .d-flex.gap-2 > button { width: 100%; }
+}

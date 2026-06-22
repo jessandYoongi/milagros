@@ -1,0 +1,66 @@
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">id</th>
+      <th scope="col">Nombre</th>
+      <th scope="col">Precio</th>
+      <th scope="col">Cantidad</th>
+    </tr>
+  </thead>
+  <tbody class="table-group-divider">
+    @for (p of carrito; track p.id) {
+        <tr>
+      <th scope="row">{{p.id}}</th>
+      <td>{{p.nombre}}</td>
+      <td>{{p.precio*p.cant}}</td>
+      <td>{{p.cant}}</td>
+      <td><button (click)="disminuir(p.id)">-</button></td>
+        <td><button (click)="aumentar(p.id)">+</button></td>
+        <td><button (click)="eliminar(p.id)">Eliminar</button></td>
+    </tr>
+    
+    }
+    
+  </tbody>
+</table>
+<div class="mt-3">
+  <button (click)="Imprimir()">Comprar</button>
+</div>
+<div [hidden]="true" id="ticket">
+  <div class="ticket-header">
+    <h2>TICKET DE COMPRA</h2>
+    <p>Fecha: {{fechaActual | date:'dd/MM/yyyy HH:mm'}}</p>
+    <hr>
+  </div>
+
+  <table class="table ticket-table">
+    <thead>
+      <tr>
+        <th scope="col">Producto</th>
+        <th scope="col">Precio</th>
+        <th scope="col">Cant.</th>
+        <th scope="col">Subtotal</th>
+      </tr>
+    </thead>
+    <tbody class="table-group-divider">
+      @for (p of carrito; track p.id) {
+        <tr>
+          <td>{{p.nombre}}</td>
+          <td>${{p.precio}}</td>
+          <td>{{p.cant}}</td>
+          <td>${{p.precio * p.cant}}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="ticket-footer">
+    <hr>
+    <div class="total-row">
+      <strong>TOTAL:</strong>
+      <strong>${{calcularTotal()}}</strong>
+    </div>
+    <p class="gracias">¡Gracias por su compra!</p>
+  </div>
+</div>

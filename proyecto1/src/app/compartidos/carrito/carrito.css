@@ -1,0 +1,159 @@
+/* Estilos para pantalla normal */
+
+.table {
+  margin: 20px 0;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.table th,
+.table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.table thead {
+  background-color: #f8f9fa;
+}
+
+button {
+  padding: 8px 12px;
+  margin: 5px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+button:hover {
+  background-color: #e9ecef;
+}
+
+.mt-3 {
+  margin-top: 1.5rem;
+}
+
+/* ========================================
+   @media print - Estilos para imprimir
+   ======================================== */
+
+@media print {
+  /* Ocultar elementos que no necesitas en la impresión */
+  button {
+    display: none;
+  }
+
+  .mt-3 {
+    display: none;
+  }
+
+  /* Primera tabla oculta en impresión */
+  .table-group-divider {
+    display: none;
+  }
+
+  /* Estilos generales para impresión */
+  body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    background: white;
+  }
+
+  /* Mostrar el ticket */
+  div[type="hidden"] {
+    display: block !important;
+  }
+
+  /* Encabezado del ticket */
+  .ticket-header {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .ticket-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .ticket-header p {
+    margin: 5px 0;
+    font-size: 11px;
+  }
+
+  .ticket-header hr {
+    border: none;
+    border-top: 2px solid #000;
+    margin: 10px 0;
+  }
+
+  /* Tabla del ticket */
+  .ticket-table {
+    width: 100%;
+    margin: 10px 0;
+    border-collapse: collapse;
+    page-break-inside: avoid;
+  }
+
+  .ticket-table th {
+    background-color: transparent;
+    font-weight: bold;
+    border: none;
+    border-bottom: 1px solid #000;
+    padding: 8px 4px;
+    text-align: left;
+    font-size: 11px;
+  }
+
+  .ticket-table td {
+    padding: 6px 4px;
+    border: none;
+    border-bottom: 1px dotted #ccc;
+    font-size: 11px;
+  }
+
+  .ticket-table tr:last-child td {
+    border-bottom: 2px solid #000;
+  }
+
+  /* Pie del ticket */
+  .ticket-footer {
+    margin-top: 15px;
+    text-align: center;
+  }
+
+  .ticket-footer hr {
+    border: none;
+    border-top: 2px solid #000;
+    margin: 10px 0;
+  }
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 10px 0;
+    padding: 5px 0;
+  }
+
+  .gracias {
+    margin-top: 15px;
+    font-size: 12px;
+    font-style: italic;
+  }
+
+  /* Márgenes de página */
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  /* Evitar saltos de página innecesarios */
+  h1, h2, h3 {
+    page-break-after: avoid;
+  }
+}

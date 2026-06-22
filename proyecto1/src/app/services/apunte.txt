@@ -1,0 +1,32 @@
+favoritos: Producto[] = [];
+
+  agregarFavorito(p: Producto) {
+    if (!this.favoritos.some(item => item.id === p.id)) {
+      this.favoritos.push(p);
+    }
+  }
+
+  obtenerFavoritos() {
+    return this.favoritos;
+  }
+
+  eliminarFavorito(id: number) {
+    this.favoritos = this.favoritos.filter(item => item.id !== id);
+  }
+
+
+  favoritosArray: Producto[] = [];
+  agregarFavorito(p: Producto) {
+    const alreadyFav=this.favoritosArray.find(d=>d.id === p.id);
+    if(alreadyFav){
+      alert("ya en favoritos")
+    }else{
+      this.favoritosArray.push(p);
+    }
+  }
+  obtenerFav(){
+    return this.favoritosArray;
+  };
+  eliminarFav(id:number){
+    this.favoritosArray=this.favoritosArray.filter(d=>d.id !== id);
+  }

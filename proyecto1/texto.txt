@@ -1,0 +1,12 @@
+"node_module/bootstrap/dist/css/bootstrap.min.css",
+              "node_modules/bootswatch/dist/litera/bootstrap.min.css",
+              "node_modules/bootstrap-icons/font/bootstrap-icons.css"
+
+
+
+            ,
+             "scripts": [
+              "node_modules/@popperjs/core/dist/umd/popper.min.js",
+              "node_modules/jquery/dist/jquery.min.js",
+              "node_modules/bootstrap/dist/js/bootstrap.min.css"
+            ]
